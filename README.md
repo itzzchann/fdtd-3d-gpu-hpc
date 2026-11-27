@@ -23,7 +23,8 @@ Máy bật Secure Boot cần đăng ký khóa ký driver một lần:
 ## Demo khi bảo vệ
 
 ```bash
-./scripts/demo.sh   # 5 bước, khoảng 3–5 phút, Enter để sang bước tiếp; ghi vào build/demo
+./scripts/demo.sh      # 6 bước, khoảng 5 phút, Enter để sang bước tiếp; ghi vào build/demo
+./scripts/animate.sh   # chỉ chạy mô phỏng GPU và mở video sóng lan truyền (build/demo/song_lan.mp4)
 ```
 
 ## Cấu trúc

@@ -48,4 +48,6 @@ py scripts/run_scenarios.py --config configs/scenarios.json --out "$OUT/scenario
 py bench/plot.py --input results/summary.csv --out "$OUT/fig" --scenarios "$OUT/scenarios" >/dev/null
 echo "Hình: $OUT/fig/scenarios.png"
 xdg-open "$OUT/fig/scenarios.png" >/dev/null 2>&1 || true
+step "6. Video sóng lan truyền theo thời gian (khoảng 1 phút)"
+./scripts/animate.sh
 echo; echo "Xong demo."
