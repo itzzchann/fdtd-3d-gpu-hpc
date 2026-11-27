@@ -1,0 +1,29 @@
+# Build outputs
+build/
+build-*/
+
+# Generated measurements and reports
+results/*.json
+results/*.csv
+results/*.log
+report/figures/*
+
+# Local tooling
+.superpowers/
+__pycache__/
+*.pyc
+
+# Keep directory placeholders
+!results/.gitkeep
+!report/figures/.gitkeep
+results/physics/
+report/pages.json
+*.pdf
+
+# Tài liệu nội bộ của nhóm, không đưa lên git
+Nhom12_*.docx
+Nhom12_*.xlsx
+
+# Báo cáo và code dựng báo cáo: giữ ở máy, không đưa lên git
+Bao_cao_*.docx
+report/

@@ -1,0 +1,20 @@
+{
+  "nx": 96,
+  "ny": 96,
+  "nz": 96,
+  "steps": 160,
+  "dx": 0.001,
+  "dy": 0.001,
+  "dz": 0.001,
+  "dt": 1.7e-12,
+  "courant": 0.99,
+  "source_i": 48,
+  "source_j": 48,
+  "source_k": 48,
+  "source_t0": 30.0,
+  "source_spread": 8.0,
+  "source_amplitude": 1.0,
+  "boundary": "mur",
+  "seed": 12,
+  "scenario": "free_space_mur"
+}

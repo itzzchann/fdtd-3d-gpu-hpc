@@ -1,0 +1,13 @@
+name: fdtd-hpc
+channels:
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - cmake
+  - numpy
+  - matplotlib
+  - cuda-nvcc=12.4
+  - cuda-cudart-dev
+  - python-docx

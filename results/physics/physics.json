@@ -1,0 +1,48 @@
+{
+  "wave_speed": 299477850.3389197,
+  "wave_speed_error_percent": 0.10494181981065741,
+  "arrival_r40_ps": 178.1833154707236,
+  "arrival_r70_ps": 278.35766881955703,
+  "modes": [
+    {
+      "mode": "TM110",
+      "analytic_ghz": 3.902423246556266,
+      "fdtd_ghz": 3.9022847225791533,
+      "error_percent": 0.003549691265164844,
+      "local_peak": true,
+      "relative_amplitude": 0.6803497572183455
+    },
+    {
+      "mode": "TM210",
+      "analytic_ghz": 5.826918003451434,
+      "fdtd_ghz": 5.825946205540707,
+      "error_percent": 0.016677734441276265,
+      "local_peak": true,
+      "relative_amplitude": 0.8567975273228376
+    },
+    {
+      "mode": "TM111",
+      "analytic_ghz": 5.410356445099113,
+      "fdtd_ghz": 5.410344977127878,
+      "error_percent": 0.0002119633216710398,
+      "local_peak": true,
+      "relative_amplitude": 0.22846576133345986
+    },
+    {
+      "mode": "TM120",
+      "analytic_ghz": 6.495503256666667,
+      "fdtd_ghz": 6.493267260099713,
+      "error_percent": 0.0344237617718026,
+      "local_peak": true,
+      "relative_amplitude": 0.7941395478556207
+    },
+    {
+      "mode": "TM211",
+      "analytic_ghz": 6.927916215335548,
+      "fdtd_ghz": 6.927440040989926,
+      "error_percent": 0.00687326940484657,
+      "local_peak": true,
+      "relative_amplitude": 0.3911426831722906
+    }
+  ]
+}

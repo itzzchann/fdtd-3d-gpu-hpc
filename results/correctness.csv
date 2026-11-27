@@ -1,0 +1,16 @@
+config,grid,steps,backend,max_abs_error,relative_l2_error,status
+configs/smoke.json,8x8x8,2,openmp,0.0,0.0,PASS
+configs/smoke.json,8x8x8,2,cuda_basic,0.0,0.0,PASS
+configs/smoke.json,8x8x8,2,cuda_optimized,0.0,0.0,PASS
+configs/benchmark.json,64x64x64,100,openmp,0.0,0.0,PASS
+configs/benchmark.json,64x64x64,100,cuda_basic,3.552713678800501e-15,9.62142447330661e-16,PASS
+configs/benchmark.json,64x64x64,100,cuda_optimized,3.552713678800501e-15,9.62142447330661e-16,PASS
+configs/bench_128.json,128x128x128,100,openmp,0.0,0.0,PASS
+configs/bench_128.json,128x128x128,100,cuda_basic,3.552713678800501e-15,9.62154138430099e-16,PASS
+configs/bench_128.json,128x128x128,100,cuda_optimized,3.552713678800501e-15,9.62154138430099e-16,PASS
+results/scenarios/dielectric_block.config.json,96x96x96,160,openmp,0.0,0.0,PASS
+results/scenarios/dielectric_block.config.json,96x96x96,160,cuda_basic,1.7763568394002505e-15,9.614844338839064e-16,PASS
+results/scenarios/dielectric_block.config.json,96x96x96,160,cuda_optimized,1.7763568394002505e-15,9.614844338839064e-16,PASS
+results/scenarios/metal_cavity.config.json,96x96x96,500,openmp,0.0,0.0,PASS
+results/scenarios/metal_cavity.config.json,96x96x96,500,cuda_basic,2.4424906541753444e-15,1.860989243003136e-15,PASS
+results/scenarios/metal_cavity.config.json,96x96x96,500,cuda_optimized,2.4424906541753444e-15,1.860989243003136e-15,PASS

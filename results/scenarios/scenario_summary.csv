@@ -1,0 +1,5 @@
+scenario,title,grid,steps,boundary,backend,status,l2_norm,max_abs
+free_space_mur,"Không gian tự do, biên Mur",96x96x96,160,mur,reference,OK,11.577212672700268,6.683886785844363
+pec_box,"Hộp PEC, nguồn ở tâm",96x96x96,160,pec,reference,OK,11.57879293128016,6.683886785834613
+dielectric_block,"Khối điện môi εr = 4, biên Mur",96x96x96,160,mur,reference,OK,11.577489169816536,6.683824047186234
+metal_cavity,"Hốc kim loại, nguồn lệch tâm",96x96x96,500,pec,reference,OK,11.578630253645777,6.68391627874176

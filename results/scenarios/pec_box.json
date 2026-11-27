@@ -1,0 +1,11 @@
+{
+  "status": "OK",
+  "backend": "reference",
+  "grid": "96x96x96",
+  "steps": 160,
+  "threads": 1,
+  "elapsed_seconds": 0.97576695099999999,
+  "checksum": -50.35108056973246,
+  "max_abs": 6.6838867858346127,
+  "l2_norm": 11.578792931280161
+}

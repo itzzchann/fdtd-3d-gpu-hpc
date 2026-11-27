@@ -1,0 +1,32 @@
+{
+  "executable": "build/fdtd_cpu",
+  "cuda_executable": "build/fdtd_cuda",
+  "configs": [
+    "configs/bench_32.json",
+    "configs/benchmark.json",
+    "configs/bench_128.json",
+    "configs/bench_192.json",
+    "configs/bench_250.json",
+    "configs/bench_256.json"
+  ],
+  "backends": [
+    "reference",
+    "openmp",
+    "cuda_basic",
+    "cuda_optimized"
+  ],
+  "threads": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "blocks": [
+    128,
+    256
+  ],
+  "repetitions": 5,
+  "warmups": 1,
+  "timeout_seconds": 600
+}

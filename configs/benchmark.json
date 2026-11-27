@@ -1,0 +1,19 @@
+{
+  "nx": 64,
+  "ny": 64,
+  "nz": 64,
+  "steps": 100,
+  "dx": 0.001,
+  "dy": 0.001,
+  "dz": 0.001,
+  "dt": 1.0e-12,
+  "courant": 0.99,
+  "source_i": 32,
+  "source_j": 32,
+  "source_k": 32,
+  "source_t0": 20.0,
+  "source_spread": 6.0,
+  "source_amplitude": 1.0,
+  "boundary": "mur",
+  "seed": 12
+}

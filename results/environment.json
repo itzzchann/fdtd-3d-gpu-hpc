@@ -1,0 +1,13 @@
+{
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "os": "Ubuntu 24.04.5 LTS",
+  "cpu": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+  "logical_cpus": 16,
+  "memory_gib": 14.9,
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cmake": "cmake version 4.5.1",
+  "nvcc": "Cuda compilation tools, release 12.4, V12.4.131",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 8188 MiB, 8001 MHz, [N/A]",
+  "python": "3.12.16",
+  "build_type": "CMAKE_BUILD_TYPE:STRING=Release"
+}

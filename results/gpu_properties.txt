@@ -1,0 +1,1 @@
+NVIDIA GeForce RTX 4060 Laptop GPU SM=24 L2=32768 KB smem/SM=100 KB maxThr/SM=1536 memBus=128 bit
