@@ -17,10 +17,8 @@ def peak_time(y):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    exe = ROOT / 'build' / 'physics_check'
-    subprocess.run(['g++', '-O3', '-std=c++17', '-I', str(ROOT / 'include'), str(ROOT / 'bench/physics_check.cpp'),
-                    *[str(ROOT / 'src' / f) for f in ('reference.cpp', 'physics.cpp', 'config.cpp')], '-o', str(exe)], check=True)
-    subprocess.run([str(exe), str(OUT)], check=True)
+    # physics_check được CMake dịch cùng các target khác (Linux: build/physics_check, Windows: build/physics_check.exe).
+    subprocess.run([str(ROOT / 'build' / 'physics_check'), str(OUT)], check=True)
 
     w = np.loadtxt(OUT / 'wave_speed.csv', delimiter=',', skiprows=1)
     t1, t2 = peak_time(w[:, 1]), peak_time(w[:, 2])

@@ -3,6 +3,7 @@ rem Chay thu 4 phien ban tren cung bai toan, in thoi gian chay (elapsed_seconds)
 rem Dung: demo.bat            (luoi 64^3, vai giay)
 rem       demo.bat lon        (luoi 250^3, ban tuan tu mat khoang 15 giay)
 setlocal
+set PYTHONUTF8=1
 cd /d "%~dp0..\.."
 set CFG=configs\benchmark.json
 if /i "%~1"=="lon" set CFG=configs\bench_250.json

@@ -92,6 +92,10 @@ if(FDTD_OPENMP_ON)
     add_test(NAME test_openmp COMMAND test_openmp)
 endif()
 
+# Chương trình kiểm chứng vật lý cho bench/physics_report.py
+add_executable(physics_check bench/physics_check.cpp src/reference.cpp src/physics.cpp src/config.cpp)
+target_include_directories(physics_check PRIVATE include)
+
 if(FDTD_ENABLE_CUDA)
     include(CheckLanguage)
     check_language(CUDA)

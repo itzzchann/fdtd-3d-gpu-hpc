@@ -2,6 +2,7 @@
 rem Bien dich va chay kiem thu tren Windows (Visual Studio 2022 + CMake, CUDA Toolkit neu co GPU NVIDIA).
 rem Chay tu bat ky dau: script tu chuyen ve thu muc goc cua du an.
 setlocal
+set PYTHONUTF8=1
 cd /d "%~dp0..\.."
 
 where cmake >nul 2>nul
@@ -32,7 +33,7 @@ echo.
 echo Xong. File chay nam trong thu muc build\:
 dir /b build\*.exe
 echo Buoc tiep theo: scripts\windows\demo.bat
-pause
+if /i not "%~1"=="nopause" pause
 exit /b 0
 
 :fail

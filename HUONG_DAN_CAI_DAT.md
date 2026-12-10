@@ -11,11 +11,11 @@ Mã nguồn viết bằng C++17 và CUDA chuẩn, dùng CMake, nên dịch đư�
 |---|---|
 | `src/`, `include/`, `cuda/` | Mã nguồn. `include/fdtd/kernel.hpp` là phép tính trên một ô, dùng chung cho mọi phiên bản |
 | `tests/` | 8 bài kiểm thử (CTest) |
-| `configs/` | Dữ liệu đầu vào: các bài toán dạng JSON (mục 6) |
-| `results/` | Dữ liệu kết quả nhóm đã đo, dùng trong báo cáo (mục 6) |
+| `configs/` | Dữ liệu đầu vào: các bài toán dạng JSON (mục 5) |
+| `results/` | Dữ liệu kết quả nhóm đã đo, dùng trong báo cáo (mục 5) |
 | `demo/` | Video sóng lan truyền `song_lan.mp4` (bản GIF dùng khi máy không mở được MP4) |
-| `scripts/windows/` | `build.bat` (dịch + kiểm thử), `demo.bat` (chạy thử 4 phiên bản) |
-| `scripts/*.sh` | Script tương ứng cho Linux / WSL |
+| `scripts/windows/` | Script cho Windows: `build.bat`, `demo.bat`, `animate.bat`, `reproduce_all.bat` |
+| `scripts/*.sh` | Script tương ứng cho Linux |
 
 Nếu chỉ cần xem kết quả mà không cài gì: mở video trong `demo/` và báo cáo PDF.
 
@@ -27,7 +27,7 @@ Nếu chỉ cần xem kết quả mà không cài gì: mở video trong `demo/` 
 
 Kiểm tra máy có GPU NVIDIA: mở Command Prompt, gõ `nvidia-smi`. Thấy bảng tên card là được.
 
-## 3. Cách 1: Windows, dịch trực tiếp (khuyến nghị)
+## 3. Windows
 
 ### 3.1. Cài công cụ (một lần, khoảng 30 phút)
 
@@ -37,7 +37,8 @@ Cài **đúng thứ tự** dưới đây, vì CUDA cần thấy Visual Studio c�
    Trong trình cài đặt chọn workload **Desktop development with C++**. Gói này có sẵn trình dịch MSVC và CMake.
 2. **CUDA Toolkit 12.x** (bỏ qua nếu máy không có GPU NVIDIA), tải tại https://developer.nvidia.com/cuda-downloads .
    Chọn Windows, x86_64, bản exe (local), cài kiểu Express.
-3. (Tùy chọn) **Python 3** có `numpy` để chạy bước so sánh GPU với CPU: `pip install numpy matplotlib`.
+3. **Python 3** (dùng cho so sánh GPU với CPU, video và vẽ hình; chỉ dịch và chạy chương trình thì không cần), tải tại https://www.python.org/downloads/ .
+   Khi cài nhớ tích **Add python.exe to PATH**, sau đó mở Command Prompt gõ `pip install numpy matplotlib`.
 
 ### 3.2. Dịch và kiểm thử
 
@@ -64,19 +65,20 @@ Script chạy cùng một bài toán trên 4 phiên bản và in kết quả. M�
 - `elapsed_seconds`: thời gian vòng lặp mô phỏng, dùng để so tốc độ.
 - `checksum`, `max_abs`, `l2_norm`: các phiên bản phải cho giá trị trùng nhau, chứng tỏ GPU tính đúng như CPU.
 
-### 3.4. Dùng giao diện Visual Studio (nếu thầy muốn xem code trong IDE)
+### 3.4. Video sóng lan truyền và chạy lại toàn bộ thực nghiệm
+
+```bat
+scripts\windows\animate.bat         :: video sóng, khoảng 1 phút
+scripts\windows\reproduce_all.bat   :: mọi thực nghiệm, khoảng 1 giờ
+```
+
+`animate.bat` mô phỏng 4 kịch bản trên GPU rồi mở video. `reproduce_all.bat` chạy lại toàn bộ thực nghiệm và ghi đè vào `results\`. Hai script này cần bản CUDA và Python. Máy không cài `ffmpeg` thì video ra dạng GIF thay cho MP4.
+
+### 3.5. Dùng giao diện Visual Studio (nếu thầy muốn xem code trong IDE)
 
 Mở Visual Studio, chọn **Open a local folder**, chọn thư mục gói nộp. Visual Studio tự nhận `CMakeLists.txt`. Chọn cấu hình `x64-Release`, menu **Build > Build All**.
 
-## 4. Cách 2: Windows qua WSL2 (dùng nguyên script Linux)
-
-WSL2 là Ubuntu chạy bên trong Windows, GPU NVIDIA dùng được trong đó mà không cần cài driver thêm.
-
-1. Mở PowerShell với quyền Administrator: `wsl --install -d Ubuntu-24.04`, khởi động lại máy.
-2. Mở Ubuntu, cài Miniconda: https://docs.conda.io/en/latest/miniconda.html
-3. Trong Ubuntu, `cd` tới thư mục gói nộp (ổ D nằm ở `/mnt/d/...`) rồi làm như mục 5.
-
-## 5. Linux (Ubuntu)
+## 4. Linux (Ubuntu)
 
 ```bash
 nvidia-smi                          # phải thấy GPU
@@ -87,11 +89,11 @@ conda env create -f environment.yml # cài cmake, nvcc 12.4, numpy, matplotlib
 ./scripts/reproduce_all.sh          # chạy lại toàn bộ thực nghiệm (khoảng 1 giờ)
 ```
 
-## 6. Dữ liệu (đầu vào và kết quả)
+## 5. Dữ liệu (đầu vào và kết quả)
 
 Chương trình không dùng hệ quản trị cơ sở dữ liệu. Dữ liệu gồm các file đầu vào JSON và các bảng kết quả CSV.
 
-### 6.1. Đầu vào: `configs/*.json`
+### 5.1. Đầu vào: `configs/*.json`
 
 | File | Bài toán |
 |---|---|
@@ -114,7 +116,7 @@ Chương trình không dùng hệ quản trị cơ sở dữ liệu. Dữ liệu
 
 Muốn thử bài toán khác: chép một file, sửa các trường rồi chạy với `--config` trỏ tới file mới.
 
-### 6.2. Kết quả: `results/`
+### 5.2. Kết quả: `results/`
 
 | File | Nội dung |
 |---|---|
@@ -124,7 +126,7 @@ Muốn thử bài toán khác: chép một file, sửa các trường rồi ch�
 | `physics/` | Dữ liệu kiểm chứng vật lý (đầu dò trong hốc, phổ, hội tụ theo lưới) |
 | `environment.json`, `gpu_properties.txt` | Cấu hình máy đo |
 
-## 7. Chạy từng lệnh
+## 6. Chạy từng lệnh
 
 ```bat
 build\fdtd_cpu.exe  --config configs\benchmark.json --backend reference --out ref.json
@@ -145,7 +147,7 @@ Trên Linux thay `build\fdtd_cpu.exe` bằng `./build/fdtd_cpu`.
 | `--slice` | Ghi lát cắt H tại mặt giữa ra CSV |
 | `--dump` | Ghi toàn bộ 6 mảng trường ra file nhị phân |
 
-## 8. Lỗi thường gặp
+## 7. Lỗi thường gặp
 
 | Hiện tượng | Cách xử lý |
 |---|---|
@@ -154,4 +156,5 @@ Trên Linux thay `build\fdtd_cpu.exe` bằng `./build/fdtd_cpu`.
 | `No CUDA toolset found` | Như trên |
 | CUDA báo `unsupported Microsoft Visual Studio version` | Bản CUDA cũ hơn Visual Studio. Cài CUDA 12.4 trở lên |
 | Chạy `fdtd_cuda.exe` báo lỗi driver | Cập nhật driver NVIDIA mới nhất |
+| Script Python báo `'python' is not recognized` hoặc mở Microsoft Store | Cài Python từ python.org và tích **Add python.exe to PATH**, mở lại cửa sổ lệnh |
 | Sửa code xong dịch lại bị lỗi lạ | Xóa thư mục `build` rồi chạy lại `build.bat` |
