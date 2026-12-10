@@ -27,3 +27,6 @@ Nhom12_*.xlsx
 # Báo cáo và code dựng báo cáo: giữ ở máy, không đưa lên git
 Bao_cao_*.docx
 report/
+
+# Gói nộp
+dist/

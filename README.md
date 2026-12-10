@@ -3,6 +3,8 @@
 Mô phỏng lan truyền sóng điện từ FDTD 3D: CPU tuần tự, OpenMP, CUDA basic, CUDA optimized.
 Biên PEC và Mur bậc một, vật liệu điện môi không tổn hao, số thực double.
 
+Hướng dẫn đầy đủ cho Windows và Linux: [HUONG_DAN_CAI_DAT.md](HUONG_DAN_CAI_DAT.md).
+
 ## Chạy (Ubuntu, GPU NVIDIA)
 
 ```bash
