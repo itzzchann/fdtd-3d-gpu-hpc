@@ -20,10 +20,11 @@ RunResult run_openmp(const SimulationConfig& config, int threads, Fields* final_
 
     auto walls = [&](bool after) {
         if (boundary == BoundaryType::None) return;
+        const int nx = v.nx, ny = v.ny;
         // Orphaned worksharing loop: shares the surrounding parallel region.
         #pragma omp for collapse(2) schedule(static)
-        for (int i = 0; i < v.nx; ++i)
-            for (int j = 0; j < v.ny; ++j) {
+        for (int i = 0; i < nx; ++i)
+            for (int j = 0; j < ny; ++j) {
                 const bool side = i == 0 || j == 0 || i == v.nx - 1 || j == v.ny - 1;
                 const int stride = side ? 1 : v.nz - 1;
                 for (int k = 0; k < v.nz; k += stride)
@@ -31,19 +32,21 @@ RunResult run_openmp(const SimulationConfig& config, int threads, Fields* final_
             }
     };
 
+    // MSVC (loi C7720) chi nhan can vong lap collapse la bien don, khong nhan v.ny - 1.
+    const int ni = v.nx - 1, nj = v.ny - 1;
     const auto start = std::chrono::steady_clock::now();
     #pragma omp parallel num_threads(threads)
     for (int step = 0; step < config.steps; ++step) {
         #pragma omp for collapse(2) schedule(static)
-        for (int i = 0; i < v.nx - 1; ++i)
-            for (int j = 0; j < v.ny - 1; ++j) {
+        for (int i = 0; i < ni; ++i)
+            for (int j = 0; j < nj; ++j) {
                 const std::size_t row = (static_cast<std::size_t>(i) * v.ny + j) * v.nz;
                 for (int k = 0; k < v.nz - 1; ++k) update_h_cell(v, row + k);
             }
         walls(false);
         #pragma omp for collapse(2) schedule(static)
-        for (int i = 0; i < v.nx - 1; ++i)
-            for (int j = 0; j < v.ny - 1; ++j) {
+        for (int i = 0; i < ni; ++i)
+            for (int j = 0; j < nj; ++j) {
                 const std::size_t row = (static_cast<std::size_t>(i) * v.ny + j) * v.nz;
                 for (int k = 0; k < v.nz - 1; ++k) update_e_cell(v, i, j, k, row + k);
             }
